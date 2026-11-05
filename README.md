@@ -114,7 +114,7 @@ sudo usermod -aG sudo alice
 - `common-store` と `lsp-store` に含まれる共通 CLI・LSP
 - bash / zsh、`mise`、direnv / nix-direnv、Git
 - Neovim、Zed、tmux、Yazi、lazygit などのユーザー設定
-- Claude Code のグローバル指示 (`~/.claude/CLAUDE.md`: 回答の言語、コミットの署名)
+- Claude Code のグローバル指示 (`~/.claude/CLAUDE.md`: 回答の言語、コミットの署名、特権コマンドの実行方法)
 - Pi Coding Agent のモデル設定・Web検索設定・自動圧縮設定
 - Ubuntu / Fedora 固有の GUI アプリ、fcitx5、日本語フォント、GNOME 設定
 

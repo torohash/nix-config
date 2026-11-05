@@ -36,8 +36,8 @@ curl -fsSL https://claude.ai/install.sh | bash
 
 ### Claude Code のグローバル指示
 
-`dotfiles/claude/CLAUDE.md` を Home Manager で `~/.claude/CLAUDE.md` へ配置する。中身は、回答を日本語で行うことと、
-コミット・PR に Claude の署名を入れないことだけ。`~/.claude/settings.json` は Omarchy と Claude Code 自身も書くため管理しない。
+`dotfiles/claude/CLAUDE.md` を Home Manager で `~/.claude/CLAUDE.md` へ配置する。中身は、回答を日本語で行うこと、
+コミット・PR に Claude の署名を入れないこと、特権コマンドを `pkexec` で実行してユーザーにパスワードを入力してもらうこと(Omarchy の流儀)。`~/.claude/settings.json` は Omarchy と Claude Code 自身も書くため管理しない。
 
 ### Codex CLI
 

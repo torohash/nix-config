@@ -4,7 +4,7 @@
 
 ## 概要
 
-このリポジトリは、Nix flake と Home Manager を使い、Ubuntu、Fedora、WSL、Omarchy で利用する開発ツールとユーザー設定を宣言的に一元管理するための個人用環境構成です。共通 CLI と LSP、シェル、Git、エディタ、端末ツール、プラットフォーム固有の GUI・日本語入力設定、Claude Code のグローバル指示 (`CLAUDE.md`)、Pi のモデル設定・検索設定と、`settings.json` の自動圧縮を管理します。Pi の package は手順書 (`docs/pi-packages.md`) で管理します。Claude Code の `CLAUDE.md` 以外の設定と、Codex・OpenCode の設定は管理しません。
+このリポジトリは、Nix flake と Home Manager を使い、Ubuntu、Fedora、WSL、Omarchy で利用する開発ツールとユーザー設定を宣言的に一元管理するための個人用環境構成です。共通 CLI と LSP、シェル、Git、エディタ、端末ツール、プラットフォーム固有の GUI・日本語入力設定、Claude Code と Antigravity CLI のグローバル指示 (`CLAUDE.md`、`GEMINI.md`)、Pi のモデル設定・検索設定と、`settings.json` の自動圧縮を管理します。Pi の package は手順書 (`docs/pi-packages.md`) で管理します。Claude Code の `CLAUDE.md` 以外の設定と、Codex・OpenCode の設定は管理しません。
 
 日常的な言語ランタイムとプロジェクト単位のツールチェーンには `mise` を優先し、Nix の devShell は GUI アプリ、SDK、一時的な開発環境の補助手段として使用します。AI 開発支援 CLI 本体は Nix で固定せず、公式インストーラーまたは npm で導入します。
 
@@ -17,7 +17,6 @@ OpenCode CLI は公式インストーラーなどで別途導入します。Home
 - `docs/devShells.md`: devShells の内容と各ツールの説明。
 - `docs/home-manager-versioning.md`: Home Manager のバージョン更新と `home.stateVersion` の扱い。
 - `docs/home-manager-structure.md`: Home Manager のディレクトリ構成方針。
-- `docs/ai-cli.md`: AI 開発支援 CLI ツールの導入方針とインストール。
 - `docs/claude-code-config.md`: Claude Code の設定階層、配置場所、適用優先順位。
 - `docs/aws-cli.md`: AWS CLI と SSM Session Manager の利用方法。
 - `docs/iam-identity-center-sso.md`: IAM Identity Center（SSO）ユーザー発行手順。
@@ -27,7 +26,7 @@ OpenCode CLI は公式インストーラーなどで別途導入します。Home
 - `docs/dotfiles.md`: Bash aliases と tmux キーバインド。
 - `docs/gnome-fcitx5.md`: GNOME と fcitx5 の入力切替の関係。
 - `docs/pi-packages.md`: Pi の package の導入・追加・削除の手順書 (エージェントが実行できる)。
-- `docs/omarchy.md`: Omarchy との分担 (Omarchy 優先。Home Manager は Claude Code の `CLAUDE.md` と Pi の設定だけを扱う) と適用手順。
+- `docs/omarchy.md`: Omarchy との分担 (Omarchy 優先。Home Manager は Claude Code の `CLAUDE.md`、Antigravity CLI の `GEMINI.md`、Pi の設定だけを扱う) と適用手順。
 - `docs/gnome-shortcuts.md`: GNOME のスクリーンショット系ショートカットと関連設定のメモ。
 
 ## セットアップ
@@ -114,7 +113,8 @@ sudo usermod -aG sudo alice
 - `common-store` と `lsp-store` に含まれる共通 CLI・LSP
 - bash / zsh、`mise`、direnv / nix-direnv、Git
 - Neovim、Zed、tmux、Yazi、lazygit などのユーザー設定
-- Claude Code のグローバル指示 (`~/.claude/CLAUDE.md`: 回答の言語、コミットの署名、特権コマンドの実行方法)
+- Claude Code のグローバル指示 (`~/.claude/CLAUDE.md`: コミットの署名、特権コマンドの実行方法)
+- Antigravity CLI のグローバル指示 (`~/.gemini/GEMINI.md`: コミットの署名、特権コマンドの実行方法)
 - Pi Coding Agent のモデル設定・Web検索設定・自動圧縮設定
 - Ubuntu / Fedora 固有の GUI アプリ、fcitx5、日本語フォント、GNOME 設定
 
@@ -268,10 +268,6 @@ direnv allow
 ```bash
 nix flake update
 ```
-
-## AI ツールの追加
-
-AI 開発支援 CLI ツールの導入方針とインストール手順は `docs/ai-cli.md` を参照してください。
 
 ## システム対応
 

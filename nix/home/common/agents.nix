@@ -2,10 +2,17 @@
 # 一度すべて外し、残す価値のあるものだけを配置する。
 { pkgs, lib, ... }:
 {
-  # Claude Codeのグローバル指示(回答の言語・コミットの署名・特権コマンドの実行方法)を配置する。
+  # Claude Codeのグローバル指示(コミットの署名・特権コマンドの実行方法)を配置する。
   # settings.jsonはOmarchyとClaude Code自身も書くため、ここでは扱わない。
   home.file.".claude/CLAUDE.md" = {
     source = ../../../dotfiles/claude/CLAUDE.md;
+    force = true;
+  };
+
+  # Antigravity CLI(agy)のグローバル指示を配置する。中身はCLAUDE.mdと同じ決まり。
+  # ~/.gemini/のほかのファイル(認証・設定・skills)はagy自身が書くため、ここでは扱わない。
+  home.file.".gemini/GEMINI.md" = {
+    source = ../../../dotfiles/gemini/GEMINI.md;
     force = true;
   };
 

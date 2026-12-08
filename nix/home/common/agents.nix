@@ -1,26 +1,63 @@
 # AIエージェントの設定。
 # 一度すべて外し、残す価値のあるものだけを配置する。
 { pkgs, lib, ... }:
+let
+  skillsRoot = ../../../dotfiles/agents/skills;
+  globalSkillNames = builtins.attrNames (
+    lib.filterAttrs (_: type: type == "directory") (builtins.readDir skillsRoot)
+  );
+  # skillsディレクトリ自体はOmarchyや各ツールも書き込むため置換せず、
+  # 個別のスキル単位でsymlinkを配置する。
+  skillTargetDirs = [
+    ".agents/skills"
+    ".claude/skills"
+    ".gemini/config/skills"
+    ".codex/skills"
+    ".pi/agent/skills"
+    ".hermes/skills"
+  ];
+  globalSkillFiles = builtins.listToAttrs (
+    lib.concatMap (
+      name:
+      map (dir: {
+        name = "${dir}/${name}";
+        value = {
+          source = skillsRoot + "/${name}";
+          force = true;
+        };
+      }) skillTargetDirs
+    ) globalSkillNames
+  );
+in
 {
-  # Claude Codeのグローバル指示(コミットの署名・特権コマンドの実行方法)を配置する。
-  # settings.jsonはOmarchyとClaude Code自身も書くため、ここでは扱わない。
-  home.file.".claude/CLAUDE.md" = {
-    source = ../../../dotfiles/claude/CLAUDE.md;
-    force = true;
-  };
+  home.file = {
+    # Claude Codeのグローバル指示(コミットの署名・特権コマンドの実行方法)を配置する。
+    # settings.jsonはOmarchyとClaude Code自身も書くため、ここでは扱わない。
+    ".claude/CLAUDE.md" = {
+      source = ../../../dotfiles/claude/CLAUDE.md;
+      force = true;
+    };
 
-  # Antigravity CLI(agy)のグローバル指示を配置する。中身はCLAUDE.mdと同じ決まり。
-  # ~/.gemini/のほかのファイル(認証・設定・skills)はagy自身が書くため、ここでは扱わない。
-  home.file.".gemini/GEMINI.md" = {
-    source = ../../../dotfiles/gemini/GEMINI.md;
-    force = true;
-  };
+    # Antigravity CLI(agy)のグローバル指示を配置する。中身はCLAUDE.mdと同じ決まり。
+    # ~/.gemini/のほかのファイル(認証・設定)はagy自身が書くため、ここでは扱わない。
+    ".gemini/GEMINI.md" = {
+      source = ../../../dotfiles/gemini/GEMINI.md;
+      force = true;
+    };
 
-  # Piモデルの長いコンテキストを有効にする設定を配置する。
-  home.file.".pi/agent/models.json" = {
-    source = ../../../dotfiles/pi/models.json;
-    force = true;
-  };
+    # Piモデルの長いコンテキストを有効にする設定を配置する。
+    ".pi/agent/models.json" = {
+      source = ../../../dotfiles/pi/models.json;
+      force = true;
+    };
+
+    # Pi Web Accessの検索順序と切り替え条件を配置する。
+    ".pi/web-search.json" = {
+      source = ../../../dotfiles/pi/web-search.json;
+      force = true;
+    };
+  }
+  // globalSkillFiles;
 
   # Piが更新する設定を残したまま、自動圧縮の余白だけを設定する。
   # packageはPi自身の `pi install` で管理する (docs/pi-packages.md)。
@@ -50,10 +87,4 @@
     ${pkgs.coreutils}/bin/mv "$tmp_file" "$settings_file"
     trap - EXIT
   '';
-
-  # Pi Web Accessの検索順序と切り替え条件を配置する。
-  home.file.".pi/web-search.json" = {
-    source = ../../../dotfiles/pi/web-search.json;
-    force = true;
-  };
 }

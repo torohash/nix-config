@@ -1,11 +1,17 @@
 # AIエージェントの設定。
 # 一度すべて外し、残す価値のあるものだけを配置する。
-{ pkgs, lib, ... }:
+{ config, pkgs, lib, ... }:
 let
   skillsRoot = ../../../dotfiles/agents/skills;
-  globalSkillNames = builtins.attrNames (
+  bundledSkillSources = lib.mapAttrs (name: _: skillsRoot + "/${name}") (
     lib.filterAttrs (_: type: type == "directory") (builtins.readDir skillsRoot)
   );
+  # 別リポジトリに実体を持つグローバルスキルは mkOutOfStoreSymlink で参照する。
+  externalSkillSources = {
+    "task-manager" =
+      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dev/ai-secretary/.agent/skills/task-manager";
+  };
+  globalSkillSources = bundledSkillSources // externalSkillSources;
   # skillsディレクトリ自体はOmarchyや各ツールも書き込むため置換せず、
   # 個別のスキル単位でsymlinkを配置する。
   skillTargetDirs = [
@@ -22,11 +28,11 @@ let
       map (dir: {
         name = "${dir}/${name}";
         value = {
-          source = skillsRoot + "/${name}";
+          source = globalSkillSources.${name};
           force = true;
         };
       }) skillTargetDirs
-    ) globalSkillNames
+    ) (builtins.attrNames globalSkillSources)
   );
 in
 {

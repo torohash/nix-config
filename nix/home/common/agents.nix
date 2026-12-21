@@ -62,6 +62,13 @@ in
       source = ../../../dotfiles/pi/web-search.json;
       force = true;
     };
+
+    # Pi-fffのホームディレクトリ索引警告を抑制する。
+    # Pi自身はこのファイルを書き換えないため、静的にsymlink配置する。
+    ".pi/agent/pi-fff.json" = {
+      source = ../../../dotfiles/pi/pi-fff.json;
+      force = true;
+    };
   }
   // globalSkillFiles;
 
